@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="start">
+      <div class="container">
+        <img
+          src="./assets/back-button.png"
+          alt="Previous month"
+          class="left-arrow"
+          onclick="prev()"
+        />
+
+        <img
+          src="./assets/right.png"
+          alt="Next month"
+          class="right-arrow"
+          onclick="next()"
+        />
+
+        <h1 class="month"></h1>
+
+        <div class="grid-container">
+          <div class="day-label"></div>
+
+          <dialog id="datePopup">
+            <button id="closePopup" class="close-btn">
+              <img
+                src="./assets/close_50dp_000000_FILL0_wght400_GRAD0_opsz48.png"
+                alt="Close"
+              />
+            </button>
+
+            <h2 id="selectedDate">Today's Date</h2>
+
+            <div class="form-group">
+              <label for="title">Title</label>
+              <input type="text" id="title" placeholder="Enter title" />
+            </div>
+
+            <div class="form-group3">
+            <label for="event">Select Event:</label>
+            <select id="event" name="event" required>
+              <option value="" disabled selected>Choose an event</option>
+              </div>
+
+              <optgroup label="EVENTS NAME">
+                <option value="birthday">Birthday 🎂</option>
+                <option value="anniversary">Anniversary 💍</option>
+                <option value="wedding">Wedding 💒</option>
+                <option value="graduation">Graduation 🎓</option>
+                <option value="reunion">Family Reunion 👨‍👩‍👧‍👦</option>
+                <option value="meeting">Meeting 💼</option>
+                <option value="conference">Conference 🏢</option>
+                <option value="workshop">Workshop 🛠️</option>
+                <option value="webinar">Webinar 💻</option>
+              </optgroup>
+
+              <option value="other">Other📌</option>
+            </select>
+
+            <div class="form-group2">
+              <label for="favcolor">Choose visibility:</label>
+              <input
+                type="color"
+                id="favcolor"
+                name="favcolor"
+                value="#ff0000"
+              /><br />
+            </div>
+            <button id="saveEvent" class="smt-btn" type="submit">
+              Save Event
+            </button>
+          </dialog>
+
+          <dialog id="editPopup">
+
+  <button id="closeEditPopup" class="close-btn">
+    <img
+      src="./assets/close_50dp_000000_FILL0_wght400_GRAD0_opsz48.png"
+      alt="Close"
+    />
+  </button>
+
+  <h2>Edit or Delete Event</h2>
+
+  <div class="edit-buttons">
+    <button id="editEvent">Edit Event</button>
+    <button id="deleteEvent">Delete Event</button>
+  </div>
+
+</dialog>
+
+          <div class="days"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

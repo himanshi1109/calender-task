@@ -1,0 +1,410 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.start {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #f2f2f2;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  min-height: 85vh;
+  background-color: #ece9e4;
+  border: 1px solid black;
+  border-radius: 20px;
+  padding: 30px;
+  position: relative;
+}
+
+.month {
+  text-align: center;
+  margin: 10px 0 35px;
+  font-size: clamp(24px, 4vw, 35px);
+}
+
+.left-arrow,
+.right-arrow {
+  position: absolute;
+  top: 40px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  /* position: fixed; */
+}
+
+.left-arrow {
+  left: 30px;
+}
+
+.right-arrow {
+  right: 30px;
+}
+
+.day-label {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+}
+
+.day-label,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: 100%;
+}
+
+.day-label {
+  grid-template-rows: 65px;
+}
+
+.days {
+  grid-auto-rows: minmax(65px, 1fr);
+}
+
+.date {
+  position: relative;
+}
+
+.date span {
+  display: block;
+  font-size: 18px;
+  margin-top: 5px;
+}
+
+.day-label div,
+.days div {
+  border: 1px solid black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.week {
+  background-color: #f2f2f2;
+  color: black;
+  font-size: clamp(11px, 1.5vw, 20px);
+  font-weight: 800;
+}
+
+.date {
+  position: relative;
+  font-size: clamp(12px, 1.5vw, 18px);
+}
+
+.empty {
+  background-color: rgb(218, 218, 218);
+  color: rgb(120, 120, 121);
+}
+
+dialog img {
+  color: black;
+}
+
+#datePopup {
+  width: 30%;
+  max-width: 700px;
+  height: 55%;
+  max-height: 600px;
+  margin: auto;
+  padding: 40px;
+  border: none;
+  border-radius: 12px;
+  overflow-y: auto;
+  position: relative;
+  background-color: #ece9e4;
+  /* background-color: #f2f2f2; */
+  scrollbar-width: none;
+}
+
+#datePopup h2 {
+  margin-bottom: 30px;
+  font-size: 26px;
+  text-align: center;
+  color: black;
+}
+
+#datePopup::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.close-btn img {
+  width: 25px;
+  height: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.form-group label,
+.form-group2 label,
+.form-group3 label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form-group3 label {
+  margin-top: 40px;
+}
+
+.form-group3 select {
+  padding: 2px;
+  margin-left: 8px;
+}
+
+.form-group input[type="text"] {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+}
+
+.form-group2 {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.form-group2 input[type="color"] {
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  margin-left: 10px;
+  margin-top: 30px;
+}
+
+.chooseEvent {
+  padding: 20px;
+  font-size: 50px;
+}
+
+.smt-btn {
+  height: 30px;
+  font-size: 15px;
+  font-weight: 200;
+  width: 100%;
+}
+
+.event {
+  width: 100%;
+  padding: 2px;
+  border-radius: 4px;
+  border: 1px solid white;
+  font-size: 12px;
+  color: white;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+}
+
+.date span {
+  display: block;
+  font-size: 20px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin-bottom: 4px;
+  margin-right: 4px;
+}
+
+#editPopup {
+  width: 30%;
+  max-width: 700px;
+  height: 55%;
+  max-height: 600px;
+  margin: auto;
+  padding: 40px;
+  border: none;
+  border-radius: 12px;
+  position: relative;
+  background-color: #ece9e4;
+  scrollbar-width: none;
+}
+
+#editPopup::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+}
+
+#editPopup h2 {
+  margin-bottom: 30px;
+  font-size: 26px;
+  text-align: center;
+  color: black;
+}
+
+.edit-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.edit-buttons button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #f2f2f2;
+}
+
+.edit-buttons button:hover {
+  background-color: #d8d4ce;
+}
+
+/* Tablets */
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    min-height: 80vh;
+    padding: 25px 15px;
+  }
+
+  .day-label {
+    grid-template-rows: 55px;
+  }
+
+  .days {
+    grid-auto-rows: minmax(55px, 1fr);
+  }
+
+  .left-arrow,
+  .right-arrow {
+    width: 25px;
+    height: 25px;
+    top: 32px;
+  }
+
+  .left-arrow {
+    left: 15px;
+  }
+
+  .right-arrow {
+    right: 15px;
+  }
+
+  .month {
+    margin-bottom: 25px;
+  }
+
+  #editPopup {
+    width: 70%;
+  }
+}
+
+/* Mobile devices */
+
+@media (max-width: 480px) {
+  .start {
+    padding: 10px;
+    align-items: flex-start;
+  }
+
+  .container {
+    width: 100%;
+    min-height: auto;
+    padding: 20px 8px;
+    border-radius: 12px;
+  }
+
+  .month {
+    font-size: 23px;
+    margin: 5px 0 25px;
+  }
+
+  .day-label {
+    grid-template-rows: 42px;
+  }
+
+  .days {
+    grid-auto-rows: minmax(45px, 1fr);
+  }
+
+  .week {
+    font-size: 10px;
+  }
+
+  .date {
+    font-size: 12px;
+  }
+
+  .left-arrow,
+  .right-arrow {
+    width: 20px;
+    height: 20px;
+    top: 23px;
+  }
+
+  .left-arrow {
+    left: 10px;
+  }
+
+  .right-arrow {
+    right: 10px;
+  }
+
+  #editPopup {
+    width: 90%;
+    height: auto;
+    min-height: 250px;
+    padding: 30px 20px;
+  }
+
+  #editPopup h2 {
+    font-size: 21px;
+  }
+}
+
+/* Very small mobile devices */
+
+@media (max-width: 350px) {
+  .week {
+    font-size: 8px;
+  }
+
+  .day-label {
+    grid-template-rows: 35px;
+  }
+
+  .days {
+    grid-auto-rows: 40px;
+  }
+
+  .date {
+    font-size: 10px;
+  }
+}
